@@ -374,6 +374,7 @@ class FlashBar<T> extends StatefulWidget {
     this.progressIndicatorBackgroundColor,
     this.progressIndicatorValueColor,
     this.useSafeArea = true,
+    this.stretchContentWidth = true,
     this.builder,
   });
 
@@ -474,6 +475,9 @@ class FlashBar<T> extends StatefulWidget {
 
   /// Prevents showing in [SafeArea].
   final bool useSafeArea;
+
+  /// Defines if content width will be stretched. True is default
+  final bool stretchContentWidth
 
   /// Used to wrap the child widget.
   final TransitionBuilder? builder;
@@ -660,7 +664,7 @@ class _FlashBarState extends State<FlashBar> with SingleTickerProviderStateMixin
           ),
         Expanded(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: widget.stretchContentWidth ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
             children: <Widget>[
               if (_isTitlePresent)
                 Padding(
